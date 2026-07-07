@@ -1,0 +1,64 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <div class="health-badge" [class.healthy]="health?.status === 'healthy'" [class.unhealthy]="health?.status !== 'healthy'">
+      <span class="dot"></span>
+      {{ health?.status ?? 'Connecting...' }}
+    </div>
+  </div>
+
+  <div *ngIf="error" class="error-banner">{{ error }}</div>
+
+  <div *ngIf="loading && !error" class="loading">Loading system status...</div>
+
+  <ng-container *ngIf="status">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">System Status</div>
+        <div class="stat-value accent">{{ status.status | titlecase }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Uptime</div>
+        <div class="stat-value">{{ status.uptime }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Strategies</div>
+        <div class="stat-value">{{ status.active_strategies }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Trades</div>
+        <div class="stat-value">{{ status.total_trades | number }}</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">System Metrics</h2>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">CPU Usage</div>
+        <div class="metric-bar-wrap">
+          <div class="metric-bar" [style.width.%]="status.system_metrics.cpu_usage"></div>
+        </div>
+        <div class="metric-value">{{ status.system_metrics.cpu_usage }}%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Memory Usage</div>
+        <div class="metric-bar-wrap">
+          <div class="metric-bar memory" [style.width.%]="status.system_metrics.memory_usage * 10"></div>
+        </div>
+        <div class="metric-value">{{ status.system_metrics.memory_usage }} GB</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Active Connections</div>
+        <div class="metric-value large">{{ status.system_metrics.active_connections }}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">API Calls / min</div>
+        <div class="metric-value large">{{ status.system_metrics.api_calls_per_min }}</div>
+      </div>
+    </div>
+
+    <div *ngIf="health" class="timestamp">
+      Last updated: {{ health.timestamp | date:'medium' }}
+    </div>
+  </ng-container>
+</div>

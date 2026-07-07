@@ -1,0 +1,58 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Oversold Screener</h1>
+    <button class="reload-btn" (click)="load()" [disabled]="loading">
+      {{ loading ? 'Loading...' : 'Refresh' }}
+    </button>
+  </div>
+
+  <div *ngIf="error" class="error-banner">{{ error }}</div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    Scanning tickers for oversold conditions...
+  </div>
+
+  <div *ngIf="!loading && !error && rows.length === 0" class="empty-state">
+    No results returned.
+  </div>
+
+  <div *ngIf="!loading && rows.length > 0" class="table-wrap">
+    <div class="result-count">{{ rows.length }} tickers — ranked most oversold first</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Ticker</th>
+          <th>Score</th>
+          <th>RSI</th>
+          <th>Zone</th>
+          <th>vs SMA 20</th>
+          <th>vs SMA 100</th>
+          <th>vs SMA 200</th>
+          <th>Wheel Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rows; let i = index" class="clickable" [routerLink]="!row.error ? ['/tickers', row.ticker] : null">
+          <ng-container *ngIf="!row.error; else errorRow">
+            <td class="rank">{{ i + 1 }}</td>
+            <td class="ticker-cell">{{ row.ticker }}</td>
+            <td><span class="score-badge" [ngClass]="scoreClass(row.score)">{{ row.score }}</span></td>
+            <td>{{ row.rsi }}</td>
+            <td><span class="zone-badge" [ngClass]="zoneClass(row.zone)">{{ row.zone }}</span></td>
+            <td [ngClass]="diffClass(row.diff_20)">{{ row.diff_20 }}%</td>
+            <td [ngClass]="diffClass(row.diff_100)">{{ row.diff_100 }}%</td>
+            <td [ngClass]="diffClass(row.diff_200)">{{ row.diff_200 }}%</td>
+            <td class="action-cell">{{ row.wheel_action }}</td>
+          </ng-container>
+          <ng-template #errorRow>
+            <td class="rank">{{ i + 1 }}</td>
+            <td class="ticker-cell">{{ row.ticker }}</td>
+            <td colspan="7" class="row-error">{{ row.error }}</td>
+          </ng-template>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

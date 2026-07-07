@@ -1,0 +1,101 @@
+<div class="page">
+  <div class="page-header">
+    <a class="back-link" routerLink="/tickers">&larr; Tickers</a>
+    <h1>{{ symbol }}</h1>
+  </div>
+
+  <div *ngIf="error" class="error-banner">{{ error }}</div>
+  <div *ngIf="loading && !error" class="loading">Loading summary for {{ symbol }}...</div>
+
+  <div *ngIf="!loading && !error" class="grid">
+
+    <!-- Price -->
+    <div class="card" *ngIf="price">
+      <div class="card-title">Price</div>
+      <div class="big-value">${{ price.price | number:'1.2-2' }}</div>
+      <div [class]="price.price_change_pct >= 0 ? 'change positive' : 'change negative'">
+        {{ price.price_change_pct >= 0 ? '+' : '' }}{{ price.price_change_pct | number:'1.2-2' }}% today
+      </div>
+      <div class="targets" *ngIf="price.target_mean_price">
+        <span class="label">Analyst Targets</span>
+        <div class="target-row">
+          <span>Low</span><span>${{ price.target_low_price | number:'1.2-2' }}</span>
+        </div>
+        <div class="target-row">
+          <span>Mean</span><span>${{ price.target_mean_price | number:'1.2-2' }}</span>
+        </div>
+        <div class="target-row">
+          <span>High</span><span>${{ price.target_high_price | number:'1.2-2' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Volume -->
+    <div class="card" *ngIf="volume">
+      <div class="card-title">Volume</div>
+      <div class="big-value">{{ volume.volume_M | number:'1.2-2' }}M</div>
+    </div>
+
+    <!-- SMAs -->
+    <div class="card" *ngIf="smas">
+      <div class="card-title">Moving Averages</div>
+      <div class="signal-badge" [class]="smas.signal === 'Bullish' ? 'bullish' : 'bearish'">{{ smas.signal }}</div>
+      <div class="sma-row"><span>SMA 20</span><span>${{ smas.sma_20 | number:'1.2-2' }}</span></div>
+      <div class="sma-row"><span>SMA 100</span><span>${{ smas.sma_100 | number:'1.2-2' }}</span></div>
+      <div class="sma-row"><span>SMA 200</span><span>${{ smas.sma_200 | number:'1.2-2' }}</span></div>
+    </div>
+
+    <!-- RSI -->
+    <div class="card" *ngIf="rsi">
+      <div class="card-title">RSI</div>
+      <div class="big-value">{{ rsi.rsi | number:'1.1-1' }}</div>
+      <div class="meta-row"><span class="label">Zone</span><span>{{ rsi.zone }}</span></div>
+      <div class="meta-row"><span class="label">Signal</span><span>{{ rsi.signal }}</span></div>
+      <div class="meta-row"><span class="label">Stage</span><span>{{ rsi.stage }}</span></div>
+      <div class="meta-row"><span class="label">Wheel Action</span><span class="action">{{ rsi.wheel_action }}</span></div>
+    </div>
+
+    <!-- Earnings -->
+    <div class="card" *ngIf="earnings">
+      <div class="card-title">Earnings</div>
+      <div *ngIf="earnings.next_earnings_date; else noEarnings">
+        <div class="big-value small">{{ earnings.next_earnings_date }}</div>
+        <div class="meta-row">
+          <span class="label">Days Until</span>
+          <span [class]="(earnings.days_until ?? 999) <= 14 ? 'soon' : ''">{{ earnings.days_until }}</span>
+        </div>
+      </div>
+      <ng-template #noEarnings>
+        <div class="muted">No upcoming earnings date</div>
+      </ng-template>
+    </div>
+
+    <!-- Revenue -->
+    <div class="card wide" *ngIf="revRows.length > 0">
+      <div class="card-title">Quarterly Revenue</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Quarter</th>
+            <th>Revenue (B)</th>
+            <th>QoQ Growth</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of revRows">
+            <td>{{ r['Quarter'] }}</td>
+            <td>${{ r['Revenue (B)'] | number:'1.2-2' }}B</td>
+            <td [class]="r['QoQ Growth (%)'] !== null && r['QoQ Growth (%)']! >= 0 ? 'positive' : 'negative'">
+              {{ r['QoQ Growth (%)'] !== null ? (r['QoQ Growth (%)']! | number:'1.2-2') + '%' : '—' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card wide" *ngIf="revsError">
+      <div class="card-title">Quarterly Revenue</div>
+      <div class="muted">{{ revsError }}</div>
+    </div>
+
+  </div>
+</div>

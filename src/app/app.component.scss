@@ -1,0 +1,84 @@
+.app-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+
+  .brand-icon {
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
+  .brand-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.03em;
+  }
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+
+  li a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1.25rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+
+    .icon { font-size: 0.75rem; }
+
+    &:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+    }
+
+    &.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+      font-weight: 600;
+    }
+  }
+}
+
+.sidebar-footer {
+  padding: 1rem 1.25rem 0;
+  border-top: 1px solid var(--border);
+
+  .api-url {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+}

@@ -1,0 +1,51 @@
+<div class="app-layout">
+  <nav class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">&#9654;</span>
+      <span class="brand-name">Wheels</span>
+    </div>
+    <ul class="nav-links">
+      <li>
+        <a routerLink="/dashboard" routerLinkActive="active">
+          <span class="icon">&#9635;</span> Dashboard
+        </a>
+      </li>
+      <li>
+        <a routerLink="/tickers" routerLinkActive="active">
+          <span class="icon">&#9650;</span> Tickers
+        </a>
+      </li>
+      <li>
+        <a routerLink="/screener" routerLinkActive="active">
+          <span class="icon">&#9670;</span> Screener
+        </a>
+      </li>
+      <li>
+        <a routerLink="/trades" routerLinkActive="active">
+          <span class="icon">&#9737;</span> Trade Log
+        </a>
+      </li>
+      <li>
+        <a routerLink="/oversold" routerLinkActive="active">
+          <span class="icon">&#9660;</span> Oversold
+        </a>
+      </li>
+      <li>
+        <a routerLink="/earnings" routerLinkActive="active">
+          <span class="icon">&#128197;</span> Earnings
+        </a>
+      </li>
+      <li>
+        <a routerLink="/manage-tickers" routerLinkActive="active">
+          <span class="icon">&#9881;</span> Manage Tickers
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <span class="api-url">API: localhost:8000</span>
+    </div>
+  </nav>
+  <main class="main-content">
+    <router-outlet />
+  </main>
+</div>

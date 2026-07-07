@@ -1,0 +1,42 @@
+<ng-container *ngIf="standalone; else embedded">
+  <div class="page">
+    <div class="page-header">
+      <h1>Manage Tickers</h1>
+      <span class="badge">{{ displaySymbols.length }} tickers</span>
+    </div>
+    <div *ngIf="loadingOwn" class="loading">Loading tickers...</div>
+    <ng-container *ngTemplateOutlet="chipsCard"></ng-container>
+  </div>
+</ng-container>
+
+<ng-template #embedded>
+  <ng-container *ngTemplateOutlet="chipsCard"></ng-container>
+</ng-template>
+
+<ng-template #chipsCard>
+  <div class="chips-section">
+    <div class="chips-row">
+      <span *ngFor="let sym of displaySymbols" class="chip" [class.removing]="removingSet.has(sym)">
+        {{ sym }}
+        <button class="chip-remove" (click)="onRemove(sym)" [disabled]="removingSet.has(sym)" title="Remove {{ sym }}">×</button>
+      </span>
+      <span *ngIf="displaySymbols.length === 0 && !loadingOwn" class="no-tickers">No tickers — add one below</span>
+    </div>
+
+    <div class="add-row">
+      <input
+        [(ngModel)]="newTicker"
+        placeholder="e.g. AAPL"
+        class="ticker-input"
+        (keyup.enter)="onAdd()"
+        [disabled]="adding"
+        maxlength="10"
+      />
+      <button class="add-btn" (click)="onAdd()" [disabled]="adding || !newTicker.trim()">
+        {{ adding ? '…' : '+ Add' }}
+      </button>
+    </div>
+
+    <div *ngIf="addError" class="chip-error">{{ addError }}</div>
+  </div>
+</ng-template>

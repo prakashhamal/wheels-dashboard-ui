@@ -1,0 +1,73 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Tickers</h1>
+    <span class="badge">{{ filteredTickers.length }} / {{ tickers.length }}</span>
+  </div>
+
+  <div *ngIf="error" class="error-banner">{{ error }}</div>
+
+  <app-ticker-chips
+    [symbols]="symbols"
+    (added)="onTickerAdded($event)"
+    (removed)="onTickerRemoved($event)"
+  ></app-ticker-chips>
+
+  <div *ngIf="!loading && sectors.length > 1" class="sector-filter">
+    <button
+      *ngFor="let s of sectors"
+      class="sector-btn"
+      [class.active]="selectedSector === s"
+      (click)="selectedSector = s"
+    >{{ s }}</button>
+  </div>
+
+  <div *ngIf="loading && !error" class="loading">Loading tickers...</div>
+
+  <div *ngIf="!loading" class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>vs 50d</th>
+          <th>vs 200d</th>
+          <th>50d Avg</th>
+          <th>200d Avg</th>
+          <th>Volume</th>
+          <th>Market Cap</th>
+          <th>Sector</th>
+          <th>Rating</th>
+          <th>Signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of filteredTickers" class="clickable" [routerLink]="['/tickers', t.symbol]">
+          <td class="symbol">{{ t.symbol }}</td>
+          <td class="name">{{ t.name }}</td>
+          <td class="price">${{ t.last_price | number:'1.2-2' }}</td>
+          <td [class]="t.diff_50_day !== null && t.diff_50_day >= 0 ? 'positive' : 'negative'">
+            {{ t.diff_50_day !== null ? (t.diff_50_day | number:'1.2-2') + '%' : 'N/A' }}
+          </td>
+          <td [class]="t.diff_200_day !== null && t.diff_200_day >= 0 ? 'positive' : 'negative'">
+            {{ t.diff_200_day !== null ? (t.diff_200_day | number:'1.2-2') + '%' : 'N/A' }}
+          </td>
+          <td>${{ t.fifty_day_average | number:'1.2-2' }}</td>
+          <td>${{ t.two_hundred_day_average | number:'1.2-2' }}</td>
+          <td>{{ t.volume | number }}</td>
+          <td>{{ formatCap(t.market_cap) }}</td>
+          <td class="sector">{{ t.sector }}</td>
+          <td>{{ t.average_analyst_rating }}</td>
+          <td>
+            <span *ngIf="t.is_bullish" class="tag bullish">Bullish</span>
+            <span *ngIf="t.is_bearish" class="tag bearish">Bearish</span>
+            <span *ngIf="!t.is_bullish && !t.is_bearish" class="tag neutral">Neutral</span>
+          </td>
+        </tr>
+        <tr *ngIf="filteredTickers.length === 0 && !loading">
+          <td colspan="12" class="empty">No tickers in this sector.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

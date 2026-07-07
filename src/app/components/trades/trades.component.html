@@ -1,0 +1,45 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Trade Log</h1>
+    <span class="badge">{{ trades.length }} trades</span>
+  </div>
+
+  <div *ngIf="error" class="error-banner">{{ error }}</div>
+  <div *ngIf="loading && !error" class="loading">Loading trade log...</div>
+
+  <div *ngIf="!loading" class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Broker</th>
+          <th>Ticker</th>
+          <th>Strategy</th>
+          <th>Strike</th>
+          <th>Expiry</th>
+          <th>Qty</th>
+          <th>Premium</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of trades">
+          <td class="date">{{ t.date }}</td>
+          <td>{{ t.broker }}</td>
+          <td class="symbol">{{ t.ticker }}</td>
+          <td class="strategy">{{ t.strategy }}</td>
+          <td>${{ t.strike }}</td>
+          <td>{{ t.expiry }}</td>
+          <td>{{ t.quantity }}</td>
+          <td class="premium">${{ t.premium }}</td>
+          <td>
+            <span class="status-tag" [ngClass]="statusClass(t.status)">{{ t.status }}</span>
+          </td>
+        </tr>
+        <tr *ngIf="trades.length === 0 && !loading">
+          <td colspan="9" class="empty">No trades found. Check that tradelog.csv exists on the server.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

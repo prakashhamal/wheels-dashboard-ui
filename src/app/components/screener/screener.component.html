@@ -1,0 +1,52 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Screener</h1>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs">
+      <button
+        *ngFor="let tab of tabs"
+        [class.active]="activeTab === tab.id"
+        (click)="selectTab(tab.id)"
+        class="tab-btn">
+        {{ tab.label }}
+      </button>
+    </div>
+    <div class="filter">
+      <input
+        type="text"
+        placeholder="Filter tickers (AAPL,MSFT,...)"
+        [(ngModel)]="tickerFilter"
+        (keyup.enter)="load()" />
+      <button class="run-btn" (click)="load()">Run</button>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="error-banner">{{ error }}</div>
+  <div *ngIf="loading" class="loading">Running screener...</div>
+
+  <div *ngIf="!loading && data.length === 0 && !error" class="empty-state">
+    No results returned for this screener.
+  </div>
+
+  <div *ngIf="!loading && data.length > 0" class="table-wrap">
+    <div class="result-count">{{ data.length }} results</div>
+    <table>
+      <thead>
+        <tr>
+          <th *ngFor="let col of columns">{{ col }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of data">
+          <td *ngFor="let col of columns"
+              [class.bool-true]="isBoolTrue(row[col])"
+              [class.bool-false]="isBoolFalse(row[col])">
+            {{ formatValue(row[col]) }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
